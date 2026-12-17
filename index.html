@@ -26,11 +26,9 @@
   setBackRedirect(link);
 </script>
 
-<link rel="preload" href="js/notfound.js" as="script">
-<link rel="preload" href="js/smartplayer.js" as="script">
-<link rel="preload" href="https://cdn.converteai.net/f34cef2d-ccdc-4ca8-a53f-c7e19169c8e6/6a15930674d91fbf632e9085/main.m3u8" as="fetch">
-<link rel="dns-prefetch" href="https://cdn.converteai.net">
-<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="preload" href="https://cdn.converteai.net/f34cef2d-ccdc-4ca8-a53f-c7e19169c8e6/6a15930674d91fbf632e9085/main.m3u8" as="fetch" crossorigin="anonymous">
+<link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
+<link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
 <link rel="dns-prefetch" href="https://images.converteai.net">
 <link rel="dns-prefetch" href="https://license.vturb.com">
   <meta charset="utf-8">
@@ -129,7 +127,7 @@
   }
 </style>
 
-  <script src="js/player_1_1.js" async=""></script><script src="js/player_1.js" async=""></script><script src="js/player_2.js" async=""></script><script src="js/player.js" async=""></script></head><body><main class="container">
+  <script src="js/player.js" async=""></script></head><body><main class="container">
     <!-- HEADLINE -->
 
     <h4 class="headline">
@@ -212,17 +210,6 @@ Aviso: Esta Receita É muito forte Que Pode Deixar Sua Parceira<strong style="co
 })();
 
       
-  fetch('https://ipapi.co/json/')
-    .then(res => res.json())
-    .then(data => {
-      const city = data.city || 'Angola';
-      document.getElementById('userCity').textContent = city;
-    })
-    .catch(() => {
-      // se falhar, mantém "Angola" como fallback neutro
-    });
-
-    console.log(city)
 </script>
     </script>
 </main></body></html>
