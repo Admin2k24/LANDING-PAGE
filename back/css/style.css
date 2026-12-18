@@ -540,15 +540,61 @@ button{ font-family: inherit; cursor: pointer; }
   padding: 4px 10px;
   letter-spacing: .02em;
 }
-.price-timer{
-  margin: 6px 0 0;
-  font-size: 14px;
-  color: #2b3340;
+.promo-timer{
+  width: min(100%, 340px);
+  margin: 12px 0 0;
+  padding: 14px 18px 16px;
+  border: 1px solid rgba(215, 25, 32, .24);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff 0%, #fff4f4 100%);
+  box-shadow: 0 8px 22px rgba(120, 10, 15, .09), inset 0 1px 0 #fff;
+  color: #a50f17;
 }
-.price-timer strong{
-  font-variant-numeric: tabular-nums;
-  color: var(--red);
+.promo-timer__label{
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: .12em;
+}
+.promo-timer__clock{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 2vw, 14px);
+  font-variant-numeric: tabular-nums;
+}
+.promo-timer__unit{
+  display: flex;
+  min-width: 62px;
+  flex-direction: column;
+  align-items: center;
+  color: #c41620;
+  font-size: clamp(27px, 7vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 0 #fff;
+}
+.promo-timer__unit--seconds > span:first-child{
+  animation: timerTick 1s ease-in-out infinite;
+}
+.promo-timer__unit small{
+  margin-top: 7px;
+  color: #6f3437;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.promo-timer__separator{
+  align-self: flex-start;
+  padding-top: 1px;
+  color: #d71920;
+  font-size: 25px;
+  font-weight: 800;
+}
+@keyframes timerTick{
+  0%, 100%{ opacity: 1; }
+  50%{ opacity: .78; }
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -562,11 +608,15 @@ button{ font-family: inherit; cursor: pointer; }
   .faq__title{ font-size: 18px; }
   .phone{ width: 80vw; max-width: 300px; }
   .btn-cta, .btn-whatsapp{ max-width: 100%; }
+  .promo-timer{ padding: 13px 10px 14px; }
+  .promo-timer__unit{ min-width: 54px; }
+  .promo-timer__unit small{ font-size: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce){
   .carousel__track{ scroll-behavior: auto; }
   .btn-cta, .btn-whatsapp{ transition: none; animation: none; }
+  .promo-timer__unit--seconds > span:first-child{ animation: none; }
 }
 
 /* Preço em destaque dentro da secção "O que recebes" */
@@ -578,7 +628,7 @@ button{ font-family: inherit; cursor: pointer; }
 .trust-box .price-old{ font-size: 15px; }
 .trust-box .price-now{ font-size: 46px; }
 .trust-box .price-badge{ font-size: 13px; }
-.trust-box .price-timer{ font-size: 15px; }
+.trust-box .promo-timer{ margin-top: 14px; }
 
 /* ---------- CTA INLINE (depois do preço) ---------- */
 .btn-cta--inline{

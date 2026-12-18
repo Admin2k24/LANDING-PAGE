@@ -514,34 +514,61 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ---------------- CONTADOR DIÁRIO ----------------
- * A promoção termina todos os dias à meia-noite (hora de São Paulo, UTC-3)
- * e recomeça no dia seguinte. O valor vem do relógio, por isso é igual
- * para todos os visitantes. Não há armazenamento por visitante.
- */
+/* ---------------- CONTADOR INDIVIDUAL DA PROMOÇÃO ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  const countdownEls = document.querySelectorAll('.promo-countdown');
-  if (!countdownEls.length) return;
+  const timers = Array.from(document.querySelectorAll('.promo-timer'));
+  if (!timers.length) return;
 
-  const SP_OFFSET_MS = 3 * 60 * 60 * 1000; // UTC-3
+  const STORAGE_KEY = 'backPromoCountdownDeadline';
+  const DURATION_MS = (23 * 60 * 60 + 59 * 60) * 1000;
+  const pad = (n) => String(n).padStart(2, '0');
+  let deadline = null;
 
-  function nextMidnightSP(now) {
-    const sp = new Date(now - SP_OFFSET_MS);
-    return Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + 1) + SP_OFFSET_MS;
+  try {
+    const savedDeadline = Number(localStorage.getItem(STORAGE_KEY));
+    if (Number.isFinite(savedDeadline) && savedDeadline > 0) {
+      deadline = savedDeadline;
+    }
+  } catch (error) {
+    console.error('Não foi possível ler o cronómetro da promoção do armazenamento local.', error);
   }
 
-  const pad = (n) => String(n).padStart(2, '0');
+  function saveDeadline() {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(deadline));
+    } catch (error) {
+      console.error('Não foi possível guardar o cronómetro da promoção no armazenamento local.', error);
+    }
+  }
+
+  if (deadline === null) {
+    deadline = Date.now() + DURATION_MS;
+    saveDeadline();
+  }
 
   function tick() {
-    const now = Date.now();
-    const diff = nextMidnightSP(now) - now;
-    const h = Math.floor(diff / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    const text = `${pad(h)}:${pad(m)}:${pad(s)}`;
-    countdownEls.forEach((el) => { el.textContent = text; });
+    let remaining = deadline - Date.now();
+
+    if (remaining <= 0) {
+      deadline += (Math.floor(-remaining / DURATION_MS) + 1) * DURATION_MS;
+      saveDeadline();
+      remaining = deadline - Date.now();
+    }
+
+    const totalSeconds = Math.ceil(remaining / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    timers.forEach((timer) => {
+      timer.querySelector('[data-promo-hours]').textContent = pad(hours);
+      timer.querySelector('[data-promo-minutes]').textContent = pad(minutes);
+      timer.querySelector('[data-promo-seconds]').textContent = pad(seconds);
+      timer.setAttribute('aria-label', `Tempo restante da promoção: ${pad(hours)} horas, ${pad(minutes)} minutos e ${pad(seconds)} segundos`);
+    });
   }
 
   tick();
-  setInterval(tick, 1000);
+  const intervalId = setInterval(tick, 1000);
+  window.addEventListener('pagehide', () => clearInterval(intervalId), { once: true });
 });
