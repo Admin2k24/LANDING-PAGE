@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/funil-whatsapp/:path*", "destination": "/index.html" },
-    { "source": "/funil-direto/:path*", "destination": "/index.html" }
-  ]
-}

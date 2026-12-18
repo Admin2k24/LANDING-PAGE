@@ -1,10 +1,6 @@
 <script>
   // Destino quando o visitante tenta sair da página (botão voltar)
-  // Checkout: altera apenas esta constante
-  const CHECKOUT_URL = 'https://pay.vanqir.com/checkout/43536f67-e442-4d58-8b5f-23fcb6e6f7e1';
-  // Funil 2 segue para o checkout; Funil 1 segue para /whatsapp/ (o parâmetro ?funnel= é preservado)
-  const funnel = new URLSearchParams(location.search).get('funnel') === 'funnel_2' ? 'funnel_2' : 'funnel_1';
-  const link = funnel === 'funnel_2' ? CHECKOUT_URL : '/whatsapp/';
+  const link = '/whatsapp/';
 
   function setBackRedirect(url) {
     let urlBackRedirect = url;

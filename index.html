@@ -2,9 +2,7 @@
 <script async="" src="js/fbevents.js"></script><script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
 <script>
   // ALTERE O LINK PARA A PÁGINA QUE QUISER MOSTRAR QUANDO O USUÁRIO TENTAR SAIR
-  // Funil escolhido pelo slug: /funil-direto/ = funnel_2, tudo o resto = funnel_1
-  const funnel = location.pathname.indexOf('/funil-direto') === 0 ? 'funnel_2' : 'funnel_1';
-  const link = '/back/?funnel=' + funnel;
+  const link = '/back/';
 
   function setBackRedirect(url) {
     let urlBackRedirect = url;
