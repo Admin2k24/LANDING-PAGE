@@ -159,7 +159,7 @@ Você tem suporte direto via WhatsApp para tirar qualquer dúvida sobre como usa
       </ul>
       <div class="price-box">
         <p class="price-old">De <s>9.800 Kz</s></p>
-        <p class="price-now">4.900 Kz <span class="price-badge">-50% hoje</span></p>
+        <p class="price-now">4.900 Kz <span class="price-badge" data-promo-day="2026-12-18">DESCONTO DE 50% APENAS HOJE</span></p>
         <div class="promo-timer" role="timer" aria-label="Tempo restante da promoção">
           <span class="promo-timer__label">A PROMOÇÃO TERMINA EM</span>
           <div class="promo-timer__clock" aria-hidden="true">
@@ -252,4 +252,12 @@ Você tem suporte direto via WhatsApp para tirar qualquer dúvida sobre como usa
 <script src="/back/js/script.js"></script>
 
 
+<script>
+(function(){
+  var el = document.querySelector('[data-promo-day]');
+  if(!el) return;
+  var hoje = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10); // data em São Paulo
+  if(hoje !== el.getAttribute('data-promo-day')) el.remove();
+})();
+</script>
 </body></html>
