@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Obrigado pela compra</title>
+  <style>
+    :root{
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --text: #1c1c1c;
+      --muted: #5f6368;
+      --red: #d71920;
+      --green: #178a4c;
+      --green-hover: #126f3d;
+      --border: #e3e5e8;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]){
+        --bg: #111214;
+        --surface: #1b1d21;
+        --text: #f2f3f5;
+        --muted: #aab0b8;
+        --border: #2c3036;
+      }
+    }
+    :root[data-theme="dark"]{
+      --bg: #111214;
+      --surface: #1b1d21;
+      --text: #f2f3f5;
+      --muted: #aab0b8;
+      --border: #2c3036;
+    }
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card{
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 26px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    .check{
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .check svg{ width: 34px; height: 34px; }
+    h1{
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    .lead{
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .btn{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      box-shadow: 0 10px 24px rgba(23,138,76,.28);
+      transition: background .18s ease, transform .18s ease;
+      animation: pulse 2.6s ease-in-out infinite;
+    }
+    .btn:hover{ background: var(--green-hover); transform: translateY(-1px); animation-play-state: paused; }
+    .btn svg{ width: 20px; height: 20px; }
+    .file{
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .notice{
+      margin: 24px 0 0;
+      padding: 14px 16px;
+      border: 1px solid rgba(215,25,32,.3);
+      border-radius: 12px;
+      background: rgba(215,25,32,.06);
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .notice strong{ color: var(--red); }
+    .steps{
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .steps li{
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .steps li:first-child{ border-top: none; }
+    .support{
+      margin: 24px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .support a{ color: var(--green); font-weight: 700; }
+    @keyframes pulse{
+      0%, 100%{ transform: scale(1); }
+      50%{ transform: scale(1.015); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .btn{ animation: none; transition: none; }
+    }
+    @media (max-width: 480px){
+      .card{ padding: 28px 18px 24px; }
+      h1{ font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+
+    <h1>Parabéns, a tua compra foi confirmada!</h1>
+    <p class="lead">Obrigado pela confiança. O teu manual digital já está pronto para ser baixado.</p>
+
+    <!-- LINK DE DOWNLOAD: substituir o valor de href abaixo pelo link real do PDF -->
+    <a class="btn" href="#LINK_DO_MANUAL_AQUI" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      BAIXAR O MANUAL
+    </a>
+    <p class="file">Manual em PDF · 17 páginas · 5 receitas</p>
+
+    <div class="notice">
+      <strong>Importante:</strong> este link é pessoal e intransmissível. Não o partilhes com ninguém. Se o partilhares, o teu acesso pode ser bloqueado.
+    </div>
+
+    <ol class="steps">
+      <li>1. Clica no botão acima e guarda o ficheiro PDF no teu telemóvel ou computador.</li>
+      <li>2. Lê o manual com calma e segue as receitas passo a passo.</li>
+      <li>3. Guarda também uma cópia do email de confirmação para acederes sempre que precisares.</li>
+    </ol>
+
+    <p class="support">
+      Dúvidas? Fala connosco no
+      <a href="https://api.whatsapp.com/send?phone=244974153756" target="_blank" rel="noopener">WhatsApp</a>
+      ou escreve para <a href="mailto:contacto@hsgroup.app">contacto@hsgroup.app</a>.
+    </p>
+  </main>
+</body>
+</html>
